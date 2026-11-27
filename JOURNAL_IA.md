@@ -9,11 +9,13 @@
 | Matière | Machine Learning |
 | Année universitaire | 2026-2027 |
 | Équipe | Future Minds |
-| Groupe | À renseigner |
+| Groupe | GLSI 4 |
 | Sujet | 19 — Maintenance prédictive d'une machine |
 | Jalons | Jalon 1, Jalon 2 et Jalon 3 |
 | Outil IA utilisé | ChatGPT |
-| Notebook Colab | Lien à renseigner |
+| Notebook Colab | [Notebook](https://colab.research.google.com/drive/1UzTjgeokJ2YEmHMQ_2B_ob0dxcWDZQ_p?usp=sharing) |
+| Application Streamlit | [Application](https://future-minds-maintenance.streamlit.app/) |
+| Dépôt GitHub | [Dépôt](https://github.com/kamounemna55-creator/Future-Minds-Predictive-Maintenance) |
 
 ### Membres de l'équipe
 
@@ -77,6 +79,17 @@ doivent être vérifiés par les membres de l'équipe.
 | 30 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment préparer les fichiers pour le déploiement ? | Archive ZIP et dépendances | Présence des trois fichiers vérifiée | Version de Streamlit fixée |
 | 31 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment vérifier et nettoyer le notebook final ? | Comparaison avec les 15 étapes du professeur | Relecture des cellules et des résultats | Suppression des doublons et textes provisoires |
 | 32 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment finaliser README et JOURNAL_IA ? | Documentation des trois jalons | Vérification de la structure demandée | Liens et contributions restant à confirmer |
+
+### Finalisation et déploiement
+
+| N° | Date | Membre | Jalon | Outil | Prompt résumé | Ce qui a été gardé | Vérification | Erreur ou correction |
+|---|---|---|---|---|---|---|---|---|
+| 33 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment choisir et analyser un notebook Kaggle populaire ? | Analyse comparative des méthodologies | Auteur, lien et 128 votes relevés lors de la consultation | Limites méthodologiques distinguées des résultats expérimentaux |
+| 34 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment publier les fichiers du projet sur GitHub ? | Organisation du dépôt | Dépôt créé et fichiers publiés | Vérification de la structure |
+| 35 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment déployer notre application Streamlit ? | Configuration du dépôt et du fichier app.py | Application accessible en ligne | Python 3.13 recommandé pour correspondre à Colab |
+| 36 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment vérifier la prédiction en ligne ? | Scénario numérique de démonstration | Classe 0 et score estimé de 2,66 % affichés | Distinction entre score estimé et probabilité calibrée |
+| 37 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment préparer les six diapositives selon le modèle du professeur ? | Structure, graphiques, résultats et notes orales | Présentation exportée en PDF | Version de six pages conservée pour le dépôt officiel |
+| 38 | 27/11/2026 | Emna, à confirmer | J3 | ChatGPT | Comment finaliser le README et le JOURNAL_IA après le déploiement ? | Actualisation des liens et des checklists | Vérification automatique des fichiers générés | Éléments non confirmés maintenus en attente de validation |
 
 ## 3. Erreurs, limites et corrections des propositions de l'IA
 
@@ -224,8 +237,7 @@ Aucune modification du modèle entraîné n'a été nécessaire.
 - Code corrigé utilisant Path.resolve().
 - Sortie du test fonctionnel réussi.
 
-Les captures avant/après doivent être ajoutées
-au dépôt final pour assurer la traçabilité.
+Les captures avant/après sont référencées dans la section « Preuves expérimentales et traçabilité ». Leur affichage sur GitHub reste à vérifier.
 
 #### Leçon retenue
 
@@ -290,6 +302,7 @@ ni les performances du modèle.
 | S1 | https://archive.ics.uci.edu/dataset/601 | Dataset officiel AI4I 2020 |
 | S2 | https://chatgpt.com/ | Assistance au code, aux interprétations et à la documentation |
 | S3 | Consignes et supports du professeur | Organisation des trois jalons et des livrables |
+| S4 | https://www.kaggle.com/code/zakikurdya/predictive-maintenance | Analyse critique d'un notebook public utilisant AI4I 2020 |
 
 ### Documentation technique de référence
 
@@ -321,9 +334,7 @@ https://www.kaggle.com/code/zakikurdya/predictive-maintenance
 Preuve de popularité :
 [Capture du notebook Kaggle](preuve_notebook_kaggle.png)
 
-Le nombre de votes et de consultations correspond
-aux informations affichées sur Kaggle lors
-de notre consultation.
+Les 128 votes sont visibles sur la capture jointe. Le nombre de consultations et la version ont été relevés lors de la consultation, mais ne sont pas visibles sur cette capture.
 
 #### 2. Justification du choix
 
@@ -496,6 +507,98 @@ de notre modèle.
 Le notebook public n'a pas été réexécuté
 intégralement.
 
+#### 8. Vérification à partir du notebook original
+
+L'analyse suivante repose sur l'inspection du fichier
+predictive-maintenance (1).ipynb téléchargé depuis Kaggle.
+
+Les numéros indiquent la position des cellules dans
+le fichier, en comptant les cellules Markdown et
+les cellules de code à partir de 1.
+
+| Limite | Cellules | Élément vérifié |
+|---|---|---|
+| Reconstruction de la cible | 24 | Réinitialisation de Machine failure puis reconstruction à partir des cinq indicateurs |
+| Suppression des valeurs extrêmes | 36 | Calcul des quartiles et suppression des observations atypiques |
+| Détection des anomalies | 38 | LocalOutlierFactor appliqué au DataFrame complet |
+| Normalisation | 42 | Normalisation zscore avant le découpage |
+| Rappel pondéré | 82 | Utilisation du paramètre average='weighted' |
+| Séparation Train/Test | 86 | Découpage réalisé après les transformations |
+| Rééquilibrage | 88 | SVMSMOTE appliqué uniquement à Train |
+
+##### Preuve A — Normalisation avant le découpage
+
+La cellule 42 utilise la fonction zscore sur les
+colonnes numériques du DataFrame complet.
+
+La séparation Train/Test intervient seulement
+à la cellule 86.
+
+Les statistiques de normalisation peuvent donc
+intégrer des informations du futur jeu de test.
+
+Future Minds évite ce risque grâce à StandardScaler
+intégré dans un pipeline ajusté uniquement sur Train.
+
+##### Preuve B — Suppression des valeurs atypiques
+
+Les cellules 36 et 38 utilisent respectivement
+les méthodes IQR et LocalOutlierFactor.
+
+La cellule 38 applique fit_predict au DataFrame
+complet, qui contient encore Machine failure.
+
+Cette démarche présente un risque de biais
+de sélection et de fuite d'information.
+
+Future Minds conserve les observations atypiques
+en l'absence de preuve d'erreur de mesure.
+
+##### Preuve C — Métrique principale
+
+La cellule 82 utilise le rappel pondéré
+avec average='weighted'.
+
+Dans cette classification à étiquette unique,
+le rappel pondéré est égal à l'accuracy.
+
+Il peut donc masquer une mauvaise détection
+de la classe minoritaire.
+
+Future Minds utilise le rappel de la classe panne.
+
+##### Preuve D — Reconstruction de la cible
+
+La cellule 24 réinitialise Machine failure
+et reconstruit cette variable à partir des
+indicateurs TWF, HDF, PWF, OSF et RNF.
+
+Cette opération peut modifier les étiquettes
+originales et nécessite une justification.
+
+Future Minds conserve la cible originale
+et exclut les cinq indicateurs des entrées.
+
+##### Bonne pratique identifiée
+
+La cellule 88 applique SVMSMOTE uniquement
+aux données d'entraînement, après le découpage.
+
+Cette démarche respecte la séparation entre
+les données d'entraînement et de test.
+
+##### Conclusion de la vérification
+
+Les références aux cellules ont été vérifiées
+par inspection du notebook original.
+
+Le notebook Kaggle n'a pas été réexécuté
+intégralement et aucun nouveau score comparatif
+n'est revendiqué.
+
+Cette analyse confirme les limites méthodologiques
+identifiées sans prétendre démontrer une
+supériorité expérimentale de Future Minds.
 
 ## 5. Répartition du travail et usage responsable de l'IA
 
@@ -572,6 +675,57 @@ Les propositions ont été contrôlées en comparant les résultats obtenus avec
 L'erreur FileNotFoundError rencontrée lors du test Streamlit a montré la nécessité de vérifier et de corriger les réponses générées.
 L'utilisation de l'IA doit rester transparente, critique et accompagnée d'une participation réelle de chaque membre.
 
+### Fichiers de preuve référencés
+
+| Preuve | Nom du fichier |
+|---|---|
+| Popularité du notebook Kaggle | preuve_notebook_kaggle.png |
+| Erreur Streamlit avant correction | preuve_erreur_streamlit.png |
+| Test Streamlit après correction | preuve_correction_streamlit.png |
+| Prédiction sur l'application déployée | preuve_prediction_streamlit.png |
+
+Les fichiers doivent correspondre aux captures réelles
+obtenues pendant le projet.
+
+Leur présence et leur contenu doivent être vérifiés
+avant le dépôt final.
+
+### Preuves expérimentales et traçabilité
+
+#### Preuve 1 — Popularité du notebook Kaggle
+
+![Notebook Kaggle](preuve_notebook_kaggle.png)
+
+La capture confirme les 128 votes du notebook
+Predictive Maintenance.
+
+#### Preuve 2 — Erreur avant correction
+
+![Erreur Streamlit](preuve_erreur_streamlit.png)
+
+Le test initial avec AppTest.from_file("app.py")
+a produit une erreur FileNotFoundError.
+
+#### Preuve 3 — Résultat après correction
+
+![Correction Streamlit](preuve_correction_streamlit.png)
+
+L'utilisation du chemin absolu avec Path.resolve()
+a permis de charger l'application et son pipeline,
+puis d'exécuter une prédiction avec succès.
+
+Un avertissement non bloquant concernant
+use_container_width restait visible à cette étape.
+
+#### Preuve 4 — Validation du déploiement en ligne
+
+![Prédiction Streamlit](preuve_prediction_streamlit.png)
+
+L'application déployée affiche une absence de
+panne prédite et un score estimé de 2,66 %.
+
+Ce score n'est pas une probabilité calibrée.
+
 ## 7. Vérification avant le rendu
 
 - [x] Usages de l'IA au Jalon 1 documentés.
@@ -582,10 +736,13 @@ L'utilisation de l'IA doit rester transparente, critique et accompagnée d'une p
 - [x] Résultats avant/après décrits.
 - [x] Références principales indiquées.
 - [x] Bilan synthétique rédigé.
-- [ ] Captures avant/après ajoutées comme preuves.
-- [ ] Critique d'un notebook public terminée.
+- [x] Captures avant/après référencées dans le journal.
+- [x] Analyse critique du notebook public rédigée.
+- [x] Capture de popularité Kaggle référencée.
+- [x] Cellules Kaggle critiquées identifiées et vérifiées.
 - [ ] Dates et auteurs individuels confirmés.
 - [ ] Au moins un usage réel de l'IA documenté par chaque membre.
 - [ ] Contributions au code confirmées.
 - [ ] Journal validé par l'équipe.
-- [ ] Liens définitifs ajoutés.
+- [x] Liens Colab, Streamlit et GitHub renseignés.
+- [ ] Accessibilité des liens et des captures vérifiée.

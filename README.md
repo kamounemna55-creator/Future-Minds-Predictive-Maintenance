@@ -7,12 +7,12 @@
 
 - Équipe : Future Minds
 - Sujet 19 : Maintenance prédictive d'une machine
-- Groupe : à renseigner
-- Notebook Colab : lien à renseigner
-- Application Streamlit : lien à ajouter après déploiement
-- Dépôt GitHub : lien à ajouter
+- Groupe : GLSI 4
+- Notebook Colab : [Accéder au notebook](https://colab.research.google.com/drive/1UzTjgeokJ2YEmHMQ_2B_ob0dxcWDZQ_p?usp=sharing)
+- Application Streamlit : [Accéder à l'application](https://future-minds-maintenance.streamlit.app/)
+- Dépôt GitHub : [Accéder au dépôt](https://github.com/kamounemna55-creator/Future-Minds-Predictive-Maintenance)
 - Journal IA : [JOURNAL_IA.md](JOURNAL_IA.md)
-- Présentation finale : lien à ajouter
+- Présentation finale : publication prévue avant le dépôt final.
 
 ### Membres de l'équipe
 
@@ -291,6 +291,8 @@ et un meilleur F1-score.
 Cependant, l'arbre optimisé répond davantage à notre
 objectif prioritaire de détection des pannes.
 
+La sélection des hyperparamètres repose sur la validation croisée de Train.
+
 Ce choix implique un nombre plus important de fausses
 alertes, ce qui constitue une limite opérationnelle.
 
@@ -403,7 +405,37 @@ La version de scikit-learn utilisée est 1.6.1.
 
 Les dépendances sont enregistrées dans requirements.txt.
 
-Le déploiement en ligne reste à confirmer.
+L'application a été déployée avec succès
+sur Streamlit Community Cloud.
+
+Lien public : https://future-minds-maintenance.streamlit.app/
+
+Le fonctionnement de l'application déployée a été
+vérifié avec un scénario de prédiction en ligne.
+
+| Paramètre | Valeur testée |
+|---|---:|
+| Type de produit | L |
+| Température de l'air | 300 K |
+| Température du processus | 310 K |
+| Vitesse de rotation | 1 500 tr/min |
+| Couple mécanique | 40 Nm |
+| Usure de l'outil | 100 min |
+| Écart de température calculé | 10 K |
+| Puissance mécanique calculée | 6 283,19 W |
+| Classe prédite | 0 — Absence de panne |
+| Score estimé de panne | 2,66 % |
+
+Ce test confirme le chargement du pipeline,
+le calcul des caractéristiques physiques
+et l'exécution d'une prédiction en ligne.
+
+Le score estimé n'est pas une probabilité
+industrielle calibrée et ne garantit pas
+l'absence de défaillance réelle.
+
+La validation d'un scénario de classe 1
+reste à effectuer en ligne.
 
 ### Structure du dépôt
 
@@ -414,6 +446,10 @@ Le déploiement en ligne reste à confirmer.
         README.md
         JOURNAL_IA.md
         Future_Minds.ipynb
+        preuve_notebook_kaggle.png
+        preuve_erreur_streamlit.png
+        preuve_correction_streamlit.png
+        preuve_prediction_streamlit.png
 
 ## 4. Limites et analyse des erreurs — Jalon 3
 
@@ -424,7 +460,7 @@ Le modèle produit 112 erreurs de classification :
 - 105 faux positifs.
 - 7 faux négatifs.
 
-Les pannes non détectées présentent généralement
+Dans le jeu de test, les pannes non détectées présentent en moyenne
 une usure plus élevée, une puissance mécanique
 plus faible et un couple plus faible que les
 pannes correctement détectées.
@@ -592,12 +628,13 @@ par les cinq membres avant le rendu final.
 
 - [ ] Contributions individuelles confirmées.
 - [ ] JOURNAL_IA finalisé et validé.
-- [ ] Critique du notebook public documentée.
-- [ ] Notebook intégral exécuté après redémarrage.
+- [x] Critique du notebook public documentée.
+- [ ] Notebook intégral à réexécuter après redémarrage, depuis les dernières modifications documentaires.
 - [ ] Dépôt GitHub finalisé.
-- [ ] Application Streamlit déployée et testée en ligne.
-- [ ] Compatibilité des dépendances confirmée en ligne.
-- [ ] Présentation finale de six diapositives exportée en PDF.
+- [x] Application Streamlit déployée et testée en ligne.
+- [x] Fonctionnement des dépendances confirmé en ligne.
+- [x] Présentation finale de six diapositives exportée en PDF.
+- [ ] Présentation publiée et lien ajouté.
 - [ ] Tous les liens vérifiés en navigation privée.
 - [ ] Tous les champs provisoires remplacés.
 - [ ] Absence de données confidentielles dans le dépôt.
