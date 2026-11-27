@@ -12,7 +12,7 @@
 - Application Streamlit : [Accéder à l'application](https://future-minds-maintenance.streamlit.app/)
 - Dépôt GitHub : [Accéder au dépôt](https://github.com/kamounemna55-creator/Future-Minds-Predictive-Maintenance)
 - Journal IA : [JOURNAL_IA.md](JOURNAL_IA.md)
-- Présentation finale : publication prévue avant le dépôt final.
+- Présentation finale : [Consulter le PDF](https://github.com/kamounemna55-creator/Future-Minds-Predictive-Maintenance/blob/main/Future_Minds_Soutenance_Complete_Finale.pdf)
 
 ### Membres de l'équipe
 
@@ -434,8 +434,7 @@ Le score estimé n'est pas une probabilité
 industrielle calibrée et ne garantit pas
 l'absence de défaillance réelle.
 
-La validation d'un scénario de classe 1
-reste à effectuer en ligne.
+Les deux scénarios de prédiction ont été testés en ligne.
 
 ### Structure du dépôt
 
@@ -657,3 +656,30 @@ performances des catégories peu représentées.
 L'application Streamlit permet de valoriser les
 résultats sous la forme d'un prototype académique
 interactif d'aide à la maintenance industrielle.
+
+
+### Validation des deux scénarios Streamlit
+
+Les deux scénarios ont été testés sur
+l'application déployée le 27/11/2026.
+
+| Paramètre | Scénario 1 | Scénario 2 |
+|---|---|---|
+| Type | L | L |
+| Température de l'air | 300 K | 300 K |
+| Température du processus | 310 K | 310 K |
+| Vitesse de rotation | 1500 tr/min | 1350 tr/min |
+| Couple mécanique | 40 Nm | 60 Nm |
+| Usure de l'outil | 100 min | 230 min |
+| Écart thermique | 10 K | 10 K |
+| Puissance mécanique | 6283,19 W | 8482,30 W |
+| Classe prédite | 0 | 1 |
+| Score estimé | 2,66 % | 85,72 % |
+
+Les deux classes de prédiction sont fonctionnelles.
+
+Ces tests valident le fonctionnement du prototype,
+mais ne constituent pas une validation industrielle.
+
+Les scores affichés ne sont pas des probabilités
+industrielles calibrées.

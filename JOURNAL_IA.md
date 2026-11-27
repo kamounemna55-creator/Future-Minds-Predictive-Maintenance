@@ -746,3 +746,30 @@ Ce score n'est pas une probabilité calibrée.
 - [ ] Journal validé par l'équipe.
 - [x] Liens Colab, Streamlit et GitHub renseignés.
 - [ ] Accessibilité des liens et des captures vérifiée.
+
+
+### Validation des deux scénarios Streamlit
+
+Les deux scénarios ont été testés sur
+l'application déployée le 27/11/2026.
+
+| Paramètre | Scénario 1 | Scénario 2 |
+|---|---|---|
+| Type | L | L |
+| Température de l'air | 300 K | 300 K |
+| Température du processus | 310 K | 310 K |
+| Vitesse de rotation | 1500 tr/min | 1350 tr/min |
+| Couple mécanique | 40 Nm | 60 Nm |
+| Usure de l'outil | 100 min | 230 min |
+| Écart thermique | 10 K | 10 K |
+| Puissance mécanique | 6283,19 W | 8482,30 W |
+| Classe prédite | 0 | 1 |
+| Score estimé | 2,66 % | 85,72 % |
+
+Les deux classes de prédiction sont fonctionnelles.
+
+Ces tests valident le fonctionnement du prototype,
+mais ne constituent pas une validation industrielle.
+
+Les scores affichés ne sont pas des probabilités
+industrielles calibrées.
